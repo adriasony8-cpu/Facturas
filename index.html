@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACFElEQVR4nO3bsW0CQRBAUWOR4UYhwLU4caUugAQJCfEtBz7tjfReBRt8TTA3dzhdz2/wyvvqB7Bf4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIx9UPePbz9b36CSt9fF5WP+HB5CCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iDt7vr873Z1qP27oSf1JgdJHCRxkMRBEgdJHCRxkAbvOYYuDwYxOUjiIImDJA6SOEjiIImDJA6SOEjiIImDNPjbihvSrZkcJHGQxEESB0kcJHGQxEEavOcYujwYxOQgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDtLgbytuSLdmcpDEQRIHSRwkcZDEQRIHafCeY+jyYBCTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIg+85/temf8EMPT0xOUjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SD293Q7+NbcrkIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIB1O1/PqN7BTJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBugHV2hqpuO5szgAAAABJRU5ErkJggg=="><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACFElEQVR4nO3bsW0CQRBAUWOR4UYhwLU4caUugAQJCfEtBz7tjfReBRt8TTA3dzhdz2/wyvvqB7Bf4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIx9UPePbz9b36CSt9fF5WP+HB5CCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iDt7vr873Z1qP27oSf1JgdJHCRxkMRBEgdJHCRxkAbvOYYuDwYxOUjiIImDJA6SOEjiIImDJA6SOEjiIImDNPjbihvSrZkcJHGQxEESB0kcJHGQxEEavOcYujwYxOQgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDtLgbytuSLdmcpDEQRIHSRwkcZDEQRIHafCeY+jyYBCTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIg+85/temf8EMPT0xOUjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SD293Q7+NbcrkIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIB1O1/PqN7BTJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBugHV2hqpuO5szgAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-title" content="Facturas"><meta name="mobile-web-app-capable" content="yes">
+<title>Factura a domicilio</title>
+<meta name="claude:search" content="Aplicación móvil para hacer facturas simplificadas en casa del cliente. Se dictan o escriben los materiales y la mano de obra, suma un precio base y el 21 % de IVA, y genera un PDF.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8eef0;--card:#fff;--ink:#14272e;--mute:#566a72;--line:#c5d2d6;--acc:#0b6e69;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c21;--card:#172a31;--ink:#e6eff1;--mute:#9db1b8;--line:#2f4750;--acc:#55c4bc;--on:#06201e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c21;--card:#172a31;--ink:#e6eff1;--mute:#9db1b8;--line:#2f4750;--acc:#55c4bc;--on:#06201e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:4px 0 14px}h2{font-size:1.05rem;margin:0 0 10px}
+section,details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px}
+summary{font-weight:600}
+label{display:block;font-size:.85rem;color:var(--mute);margin-top:8px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+button{font:inherit;font-weight:600;border:1px solid var(--acc);border-radius:8px;padding:11px 14px;background:none;color:var(--acc)}
+button.p{background:var(--acc);color:var(--on)}button:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1;min-width:0}
+.it{display:grid;grid-template-columns:3.4em 1fr 2.6em;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.it .d{grid-column:1/-1}.it button{border:0;padding:0}
+.t{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.big{font-size:1.9rem;font-weight:750}
+#msg{color:var(--mute);font-size:.9rem;min-height:1.3em;margin:8px 0 0}
+</style></head><body><main>
+<h1>Factura a domicilio</h1>
+<details id="cfg"><summary>Mis datos y precio base</summary>
+<label>Nombre o razón social<input id="nom"></label>
+<label>NIF<input id="nif"></label>
+<label>Dirección<input id="dir"></label>
+<label>Precio base sin IVA (€)<input id="base" inputmode="decimal"></label>
+<label>Concepto del precio base<input id="bcon" value="Desplazamiento y servicio"></label>
+<label>Próximo número de factura<input id="num" inputmode="numeric" value="1"></label>
+</details>
+<section><h2>Materiales y mano de obra</h2>
+<textarea id="txt" rows="4" placeholder="Ej.: dos enchufes a 8 euros cada uno, una hora y media de mano de obra a 35 euros"></textarea>
+<div class="row"><button id="mic" hidden>🎤 Dictar</button><button id="add" class="p">Añadir líneas</button></div>
+<p id="msg">Escribe o usa el micrófono de tu teclado. Precios sin IVA.</p>
+<div id="items"></div>
+<div class="row"><button id="man">Añadir línea a mano</button></div></section>
+<section><h2>Cliente</h2>
+<label>Nombre<input id="cnom"></label><label>NIF<input id="cnif"></label><label>Dirección<input id="cdir"></label></section>
+<section>
+<div class="t"><span>Base imponible</span><span id="sb"></span></div>
+<div class="t"><span>IVA 21 %</span><span id="si"></span></div>
+<div class="t big"><span>Total</span><span id="st"></span></div>
+<p id="warn" role="status"></p>
+<div class="row"><button id="pdf" class="p">Guardar PDF</button><button id="new">Nueva factura</button></div></section>
+<details><summary>Facturas emitidas</summary><div id="hist"></div></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CFG=['nom','nif','dir','base','bcon','num'],CL=['cnom','cnif','cdir'];
+const cfg=load('cfg',{});CFG.forEach(k=>{if(cfg[k]!=null)$(k).value=cfg[k]});
+if(!cfg.nom)$('cfg').open=true;
+let items=[],hist=load('hist',[]),issued=null;
+const n=v=>parseFloat(String(v).replace(',','.'))||0;
+const r=v=>Math.round((v+Number.EPSILON)*100)/100;
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function lines(){const b=n($('base').value);return (b?[{d:$('bcon').value||'Precio base',q:1,p:b}]:[]).concat(items.filter(i=>i.d||i.p))}
+function totals(l){const b=r(l.reduce((s,i)=>s+r(i.q*i.p),0)),v=r(b*.21);return{b,v,t:r(b+v)}}
+function calc(){const t=totals(lines());$('sb').textContent=eur(t.b);$('si').textContent=eur(t.v);$('st').textContent=eur(t.t);
+$('warn').textContent=t.t>400?'Supera 400 €: se emitirá como factura completa y necesitas nombre, NIF y dirección del cliente.':''}
+function draw(){const c=$('items');c.textContent='';items.forEach((i,x)=>{const e=document.createElement('div');e.className='it';
+[['d','Concepto','d'],['q','Cantidad'],['p','Precio/unidad €']].forEach(([k,a,cl])=>{const f=document.createElement('input');f.value=i[k]||'';f.placeholder=a;f.setAttribute('aria-label',a);if(cl)f.className=cl;if(k!='d')f.inputMode='decimal';f.disabled=!!issued;f.oninput=()=>{i[k]=k=='d'?f.value:n(f.value);calc()};e.append(f)});
+const del=document.createElement('button');del.textContent='✕';del.setAttribute('aria-label','Quitar línea');del.disabled=!!issued;del.onclick=()=>{items.splice(x,1);draw()};e.append(del);c.append(e)});calc()}
+function lock(){[...CL,'base','bcon','txt','add','man','mic'].forEach(k=>$(k).disabled=!!issued);draw()}
+const W={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,quince:15,veinte:20,treinta:30,cuarenta:40,cincuenta:50};
+function local(s){s=s.replace(/[a-záéíóúñ]+/gi,w=>W[w.toLowerCase()]??w).replace(/(\d+) horas? y media/gi,(m,h)=>h+',5 horas');
+return s.split(/\n|;|\.\s+|,\s+| y (?=\d)/).filter(x=>x.trim()).map(x=>{const m=[...x.matchAll(/\d+(?:[.,]\d+)?/g)];const p=m.length?n(m.pop()[0]):0;const q=m.length?n(m[0][0]):1;
+let d=x;if(m.length)d=d.replace(m[0][0],'');d=d.replace(/(a |por )?\d+(?:[.,]\d+)?\s*(€|euros?)?(\s*(cada un[oa]|la hora|\b1\b))?\s*$/i,'').replace(/\s+(a|de|por)\s*$/i,'').trim();return{d:d||x.trim(),q,p}})}
+$('add').onclick=()=>{const s=$('txt').value.trim();if(!s)return;items.push(...local(s));$('txt').value='';$('msg').textContent='Revisa concepto, cantidad y precio de cada línea.';draw()};
+$('man').onclick=()=>{items.push({d:'',q:1,p:0});draw()};
+CFG.forEach(k=>$(k).oninput=()=>{const o={};CFG.forEach(j=>o[j]=$(j).value);save('cfg',o);calc()});
+function pdf(f){const P=new jspdf.jsPDF();let y=20;const w=(s,x=15,o)=>P.text(String(s),x,y,o);const nl=(h=6)=>{y+=h;if(y>280){P.addPage();y=20}};
+P.setFontSize(16);w(f.full?'FACTURA':'FACTURA SIMPLIFICADA');nl(9);P.setFontSize(10);w('Número: '+f.id+'    Fecha: '+f.date);nl(9);
+[f.nom,'NIF: '+f.nif,f.dir].forEach(s=>{if(s){w(s);nl()}});
+if(f.cnom||f.cnif){nl(3);['Cliente: '+f.cnom,f.cnif&&'NIF: '+f.cnif,f.cdir].forEach(s=>{if(s){w(s);nl()}})}
+nl(5);w('Concepto');w('Cant.',130,{align:'right'});w('Precio',162,{align:'right'});w('Importe',195,{align:'right'});nl(3);P.line(15,y,195,y);nl();
+f.l.forEach(i=>{const d=P.splitTextToSize(i.d||'-',100);w(String(i.q).replace('.',','),130,{align:'right'});w(eur(i.p),162,{align:'right'});w(eur(r(i.q*i.p)),195,{align:'right'});d.forEach(s=>{w(s);nl()})});
+P.line(15,y,195,y);nl(8);const t=totals(f.l);[['Base imponible',t.b],['IVA 21 %',t.v],['TOTAL',t.t]].forEach(([a,v])=>{w(a,130);w(eur(v),195,{align:'right'});nl()});
+return P.output('blob')}
+async function give(f){if(!window.jspdf){$('warn').textContent='Sin conexión no se puede crear el PDF. Conéctate y recarga.';return}
+try{const file=new File([pdf(f)],'factura-'+f.id+'.pdf',{type:'application/pdf'});
+if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click()}}catch(e){$('warn').textContent='No se ha guardado el PDF. Pulsa Guardar PDF para repetirlo.'}}
+$('pdf').onclick=()=>{if(issued)return give(issued);const l=lines(),t=totals(l),full=t.t>400;
+if(!$('nom').value||!$('nif').value){$('cfg').open=true;$('warn').textContent='Rellena tu nombre y NIF.';return}
+if(!l.length||items.some(i=>(i.d||i.p)&&(!i.d||!i.p))){$('warn').textContent='Revisa las líneas: falta un concepto o un precio.';return}
+if(full&&CL.some(k=>!$(k).value)){$('warn').textContent='Más de 400 €: completa los datos del cliente.';return}
+if(!window.jspdf)return give();
+const d=new Date(),num=parseInt($('num').value)||1;
+issued={id:d.getFullYear()+'-'+String(num).padStart(4,'0'),date:d.toLocaleDateString('es-ES'),full,l:l.map(i=>({...i}))};
+[...CL,'nom','nif','dir'].forEach(k=>issued[k]=$(k).value);
+hist.unshift(issued);save('hist',hist);$('num').value=num+1;$('num').oninput();lock();history();give(issued)};
+$('new').onclick=()=>{issued=null;items=[];CL.forEach(k=>$(k).value='');$('txt').value='';$('warn').textContent='';lock()};
+function history(){const h=$('hist');h.textContent='';hist.forEach(f=>{const b=document.createElement('button');b.style.cssText='width:100%;margin-top:8px';b.textContent=f.id+', '+f.date+', '+eur(totals(f.l).t);b.onclick=()=>give(f);h.append(b)})}
+history();draw();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const m=$('mic'),rec=new SR();let on=false;m.hidden=false;rec.lang='es-ES';
+rec.onresult=ev=>{$('txt').value+=($('txt').value?', ':'')+ev.results[ev.resultIndex][0].transcript.trim()};
+rec.onstart=()=>{on=true;m.textContent='⏹ Parar'};rec.onend=()=>{on=false;m.textContent='🎤 Dictar'};
+rec.onerror=()=>{$('msg').textContent='El micro no responde. Usa el del teclado.'};
+m.onclick=()=>on?rec.stop():rec.start()}
+</script></body></html>
